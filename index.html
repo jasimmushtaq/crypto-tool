@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Cryptography Tool</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-lock"></i>
+                <h1>Text Cryptography Tool</h1>
+            </div>
+            <p class="subtitle">Encrypt and decrypt text with various cryptography methods</p>
+        </header>
+
+        <main class="main-content">
+            <div class="method-selection">
+                <label for="cryptoMethod">
+                    <i class="fas fa-key"></i> Select Cryptography Method:
+                </label>
+                <select id="cryptoMethod" class="method-dropdown">
+                    <option value="caesar">Caesar Cipher</option>
+                    <option value="base64">Base64 Encoding</option>
+                    <option value="rot13">ROT13</option>
+                    <option value="binary">Binary</option>
+                    <option value="hex">Hexadecimal</option>
+                    <option value="morse">Morse Code</option>
+                    <option value="reverse">Reverse Text</option>
+                    <option value="atbash">Atbash Cipher</option>
+                    <option value="vigenere">Vigenère Cipher</option>
+                    <option value="affine">Affine Cipher</option>
+                </select>
+            </div>
+
+            <div class="method-description" id="methodDescription">
+                <i class="fas fa-info-circle"></i>
+                <p id="descriptionText"></p>
+            </div>
+
+            <div class="options-panel" id="optionsPanel">
+                <div class="option-group" id="caesarOptions" style="display: none;">
+                    <label for="caesarShift">
+                        <i class="fas fa-sliders-h"></i> Shift Value:
+                    </label>
+                    <input type="number" id="caesarShift" value="3" min="1" max="25" class="option-input">
+                </div>
+
+                <div class="option-group" id="vigenereOptions" style="display: none;">
+                    <label for="vigenereKey">
+                        <i class="fas fa-key"></i> Encryption Key:
+                    </label>
+                    <input type="text" id="vigenereKey" placeholder="Enter key word" class="option-input" value="KEY">
+                </div>
+
+                <div class="option-group" id="affineOptions" style="display: none;">
+                    <label for="affineA">
+                        <i class="fas fa-sliders-h"></i> Parameter A (must be coprime with 26):
+                    </label>
+                    <input type="number" id="affineA" value="5" min="1" max="25" class="option-input">
+                    <label for="affineB">
+                        <i class="fas fa-sliders-h"></i> Parameter B:
+                    </label>
+                    <input type="number" id="affineB" value="8" min="0" max="25" class="option-input">
+                </div>
+            </div>
+
+            <div class="mode-toggle">
+                <button id="encryptBtn" class="mode-btn active">
+                    <i class="fas fa-lock"></i> Encrypt
+                </button>
+                <button id="decryptBtn" class="mode-btn">
+                    <i class="fas fa-unlock"></i> Decrypt
+                </button>
+            </div>
+
+            <div class="text-area-container">
+                <div class="text-area-header">
+                    <label for="inputText">
+                        <i class="fas fa-edit"></i> Input Text
+                    </label>
+                    <button class="clear-btn" id="clearInput" title="Clear input">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <textarea 
+                    id="inputText" 
+                    class="text-area" 
+                    placeholder="Type or paste your text here..."
+                    rows="8"
+                ></textarea>
+                <div class="char-count" id="inputCharCount">0 characters</div>
+            </div>
+
+            <div class="text-area-container">
+                <div class="text-area-header">
+                    <label for="outputText">
+                        <i class="fas fa-file-alt"></i> Output Text
+                    </label>
+                    <button class="copy-btn" id="copyBtn" title="Copy to clipboard">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+                <textarea 
+                    id="outputText" 
+                    class="text-area output" 
+                    placeholder="Encrypted/Decrypted text will appear here..."
+                    rows="8"
+                    readonly
+                ></textarea>
+                <div class="char-count" id="outputCharCount">0 characters</div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="convertBtn">
+                    <i class="fas fa-exchange-alt"></i> Convert
+                </button>
+                <button class="btn btn-secondary" id="swapBtn">
+                    <i class="fas fa-arrows-alt-h"></i> Swap Input/Output
+                </button>
+                <button class="btn btn-secondary" id="resetBtn">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+
+            <div class="toast" id="toast">
+                <i class="fas fa-check-circle"></i>
+                <span id="toastMessage">Copied to clipboard!</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/crypto.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
